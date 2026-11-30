@@ -81,12 +81,40 @@ export type Item = {
   fact?: string;
   quip: string;
   href?: string;
+  /** my GitHub repository name, for live stars */
+  repo?: string;
+  lang?: string;
+  /** upstream: GitHub owners whose merged PRs count toward this entry */
+  owners?: string[];
+};
+
+/** The second flagship: younger, fewer stars, same attitude. */
+export const farmout = {
+  repo: "farmout",
+  title: "farmout",
+  href: "https://github.com/JayPokale/farmout",
+  site: "https://farmout.jaypokale.me",
+  install: "pipx install git+https://github.com/JayPokale/farmout",
+  lang: "Python",
+  fact: "Hands long reads and reviews to the other AI subscriptions you already pay for (Codex, Gemini, GitHub Copilot, a second Claude), and moves the task on when one hits its limit. CLI, MCP server and Claude Code plugin; standard-library Python, zero dependencies.",
+  quip: "I pay for five AI subscriptions. Now they all report to Claude.",
 };
 
 export const ownRepos: Item[] = [
   {
+    title: "git séance",
+    tag: "GraphRAG",
+    lang: "Python",
+    repo: "git-seance",
+    fact: "ask a dead repo why it did what it did; every claim cites an issue or commit",
+    quip: "Necromancy, but with citations. The code deletes any the model makes up.",
+    href: "https://github.com/JayPokale/git-seance",
+  },
+  {
     title: "typed-numarray",
     tag: "npm",
+    lang: "JavaScript",
+    repo: "typed-numarray",
     fact: "dynamic typed arrays for JavaScript",
     quip: "Published in 2023, still working. In npm years, that's retirement age.",
     href: "https://www.npmjs.com/package/typed-numarray",
@@ -94,61 +122,82 @@ export const ownRepos: Item[] = [
   {
     title: "competitive",
     tag: "JS",
+    lang: "JavaScript",
+    repo: "competitive",
     fact: "the STL JavaScript never shipped",
     quip: "Competitive programming in JavaScript was a choice. My rating stands by it.",
     href: "https://github.com/JayPokale/competitive",
   },
-  {
-    title: "git séance",
-    tag: "GraphRAG",
-    fact: "ask a dead repo why it did what it did; every claim cites an issue or commit",
-    quip: "Necromancy, but with citations. The code deletes any the model makes up.",
-    href: "https://github.com/JayPokale/git-seance",
-  },
 ];
+
+/** GitHub search for my merged pull requests in these organisations. */
+const prSearch = (...owners: string[]) =>
+  `https://github.com/search?type=pullrequests&q=${encodeURIComponent(
+    `is:pr is:merged author:JayPokale ${owners.map((o) => `org:${o}`).join(" ")}`,
+  )}`;
+
+/** Every merged / open pull request of mine outside my own repositories. */
+export const prLinks = {
+  merged: `https://github.com/search?type=pullrequests&q=${encodeURIComponent("is:pr is:merged author:JayPokale -user:JayPokale")}`,
+  open: `https://github.com/search?type=pullrequests&q=${encodeURIComponent("is:pr is:open author:JayPokale -user:JayPokale")}`,
+};
 
 export const upstream: Item[] = [
   {
     title: "ClickHouse",
-    tag: "25 merged",
+    tag: "30 merged",
+    owners: ["ClickHouse"],
     fact: "Parquet, Arrow and GeoParquet readers, format detection, a Geometry crash, docs examples that now run; plus a keyboard-accessible SplitButton in click-ui",
     quip: "A database that does a billion rows a second. I fixed the ones it misread.",
-    href: "https://github.com/ClickHouse/ClickHouse/pulls?q=is%3Apr+author%3AJayPokale+is%3Amerged",
+    href: prSearch("ClickHouse"),
+  },
+  {
+    title: "roadmap.sh",
+    tag: "10 merged",
+    owners: ["nilbuild"],
+    fact: "168 dead links and 24 vanished YouTube videos removed across 40-odd roadmaps; first resources for 51 DSA and C++ topics",
+    quip: "The most-starred repo I've improved, mostly by deleting things. Senior engineer behaviour.",
+    href: prSearch("nilbuild"),
   },
   {
     title: "LanceDB",
     tag: "4 merged",
+    owners: ["lancedb", "lance-format"],
     fact: "pydantic Literal/time/timedelta fields, FTS scores kept through RRF and MRR rerankers",
     quip: "Retrieval is my thesis. Fixing someone else's reranker was field work.",
-    href: "https://github.com/lancedb/lancedb/pulls?q=is%3Apr+author%3AJayPokale+is%3Amerged",
+    href: prSearch("lancedb", "lance-format"),
   },
   {
     title: "Interledger",
-    tag: "9 merged",
+    tag: "11 merged",
+    owners: ["interledger", "WICG"],
     fact: "Rhyza Admin API endpoints, Open Payments grant spec, Web Monetization extension and standard",
     quip: "Contributed to the future of payments. Still paid nothing. Very on brand.",
-    href: "https://github.com/pulls?q=is%3Apr+author%3AJayPokale+is%3Amerged+org%3Ainterledger",
+    href: prSearch("interledger", "WICG"),
   },
   {
     title: "Pydantic Logfire",
     tag: "1 merged",
+    owners: ["pydantic"],
     fact: "logging handler reports bad log calls instead of raising, with arguments scrubbed",
     quip: "Your logger no longer crashes your app. It also no longer prints your password.",
-    href: "https://github.com/pydantic/logfire/pulls?q=is%3Apr+author%3AJayPokale+is%3Amerged",
+    href: prSearch("pydantic"),
   },
   {
     title: "Temporal",
     tag: "1 merged",
+    owners: ["temporalio"],
     fact: "Python SDK: unset retry delay deserializes to None",
     quip: "Durable execution, now durably correct about nothing.",
-    href: "https://github.com/temporalio/sdk-python/pulls?q=is%3Apr+author%3AJayPokale",
+    href: prSearch("temporalio"),
   },
   {
     title: "Ballerina",
     tag: "4 merged",
+    owners: ["ballerina-platform"],
     fact: "layout shifts fixed, a 404ing certificate link revived",
     quip: "My React, their standards. Everyone survived review.",
-    href: "https://github.com/ballerina-platform/ballerina-dev-website/pulls?q=is%3Apr+author%3AJayPokale+is%3Amerged",
+    href: prSearch("ballerina-platform"),
   },
   {
     title: "token-harness leaderboard",
@@ -167,6 +216,28 @@ export const upstream: Item[] = [
 
 /** Upstream PRs that were closed without merging. */
 export const graveyard = ["stdlib-js", "p5.js", "open-sauced", "appwrite", "ballerina-lang"];
+
+/** One-off merges into big projects. Stars are a snapshot (2026-11-30), not live. */
+export const alsoMergedInto: { repo: string; stars: number }[] = [
+  { repo: "openclaw/openclaw", stars: 395_450 },
+  { repo: "avelino/awesome-go", stars: 196_778 },
+  { repo: "ultraworkers/claw-code", stars: 194_699 },
+  { repo: "ohmyzsh/ohmyzsh", stars: 190_914 },
+  { repo: "nextlevelbuilder/ui-ux-pro-max-skill", stars: 156_022 },
+  { repo: "harry0703/MoneyPrinterTurbo", stars: 146_635 },
+  { repo: "thedotmack/claude-mem", stars: 120_699 },
+  { repo: "mrdoob/three.js", stars: 119_808 },
+  { repo: "rtk-ai/rtk", stars: 88_240 },
+  { repo: "career-ops-hq/career-ops", stars: 85_572 },
+  { repo: "VoltAgent/awesome-agent-skills", stars: 37_654 },
+  { repo: "davila7/claude-code-templates", stars: 34_348 },
+  { repo: "nesquena/hermes-webui", stars: 19_672 },
+  { repo: "awesome-opencode/awesome-opencode", stars: 11_154 },
+  { repo: "jupyterlab/lumino", stars: 768 },
+];
+
+/** Combined stars of every repository with a merged PR of mine (snapshot, 2026-11-30). */
+export const upstreamStars = 2_247_662;
 
 export const projects: Item[] = [
   {
