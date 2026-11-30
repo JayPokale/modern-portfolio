@@ -11,7 +11,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)
 
-<a href="https://jaypokale.me"><img src="docs/preview.jpg" alt="The jaypokale.me hero: the name Jay Pokale beside a particle portrait" width="100%"></a>
+<a href="https://jaypokale.me"><img src="docs/preview.jpg" alt="The jaypokale.me hero: the name Jay Pokale, a follow-on-GitHub button and live GitHub numbers beside a particle portrait" width="100%"></a>
 
 </div>
 
@@ -20,17 +20,20 @@
 A competitive-programming problem comes with a statement, a few observations and an
 editorial that walks to the solution. This site borrows that structure: the hero is the
 problem statement, the stats are the observations, the work is the solution in parts, and
-the footer is the judge's verdict. Every entry pairs a plain fact with a punchline, and the
+the footer is the judge's verdict. The GitHub work leads: a live profile, contribution graph
+and merged pull requests, straight from GitHub's API. Every entry pairs a plain fact with a punchline, and the
 punchline is set louder.
 
 ```mermaid
 flowchart TD
-    P["<b>Problem J.</b><br/>the statement"] -- "the judges demanded proof" --> O["<b>§1 Observations</b><br/>ratings, members, theses"]
-    O -- "so he started shipping his own" --> S["<b>§2 Open source</b><br/>Chisle with live stars, repos, upstream PRs"]
-    S -- "some things never call home" --> R["<b>§3 Personal projects</b><br/>private and production work"]
-    R -- "IIT Hyderabad funds the grudge" --> L["<b>§4 The lab</b><br/>three theses"]
-    L -- "every villain has an origin story" --> G["<b>§5 Origin</b><br/>Dare2Solve and the toolbox"]
-    G --> W["<b>§6 Appendix</b><br/>articles"]
+    P["<b>Problem J.</b><br/>the statement, live GitHub numbers"] -- "the judges demanded proof" --> H["<b>§1 GitHub</b><br/>profile, contribution graph, latest merges"]
+    H -- "so he started shipping his own" --> S["<b>§2 Open source</b><br/>Chisle, farmout, repos with live stars"]
+    S -- "other people's houses" --> U["<b>§3 Upstream</b><br/>merged PRs per project, live"]
+    U -- "before the repositories" --> O["<b>§4 Ratings</b><br/>LeetCode, Codeforces, Dare2Solve"]
+    O -- "some things never call home" --> R["<b>§5 Off the record</b><br/>private and production work"]
+    R -- "IIT Hyderabad funds the grudge" --> L["<b>§6 The lab</b><br/>three theses"]
+    L -- "every villain has an origin story" --> G["<b>§7 Origin</b><br/>Dare2Solve and the toolbox"]
+    G --> W["<b>§8 Appendix</b><br/>articles"]
     W -- "spoiler: it's green" --> V(["<b>Verdict: Accepted</b>"])
     classDef accepted fill:#12833d,stroke:#3ecf6a,color:#ffffff
     class V accepted
@@ -63,9 +66,12 @@ flowchart LR
 
 ## Features
 
-- **Static and fast.** Every page is prerendered. Chisle's star count and the LeetCode and
-  Codeforces ratings are fetched at build time and refreshed hourly (ISR), falling back to the
-  last known values if an API is down. Fonts are self-hosted.
+- **Static and fast.** Every page is prerendered. The GitHub profile, contribution calendar,
+  repository stars, merged and open upstream pull requests, and the LeetCode and Codeforces
+  ratings are fetched at build time and refreshed hourly (ISR), falling back to the last known
+  values if an API is down. Fonts are self-hosted. Set `GITHUB_TOKEN` (a fine-grained token
+  with public-repository read access only, so private work stays out of the counts) to lift
+  GitHub's unauthenticated rate limits.
 - **Search- and LLM-friendly.** A JSON-LD `ProfilePage` graph (the person, their awards,
   affiliation and every profile), per-page canonical URLs, Open Graph cards with a preview
   image, `sitemap.xml`, `robots.txt` and an [`llms.txt`](public/llms.txt) summary.
@@ -75,8 +81,8 @@ flowchart LR
   shader; the cursor scatters them, and a grayscale source is tinted automatically.
 - **Themes.** Dark or light "paper" with any accent "ink" — six presets or a colour picker.
   The choice persists in `localStorage` and is applied before first paint, so nothing flashes.
-- **Responsive and calm.** Works down to 320px wide; the film grain and the portrait hold
-  still under `prefers-reduced-motion`.
+- **Responsive and calm.** Works down to 320px wide; the entrance animations and the portrait
+  hold still under `prefers-reduced-motion`.
 - **No trackers, no cookies, no contact form.** Email works. The form never did.
 
 ## Tech stack
@@ -102,15 +108,17 @@ src/
 │   ├── layout.tsx          shared metadata, fonts, theme bootstrap
 │   ├── page.tsx            homepage: section order, profile JSON-LD
 │   ├── writing/            article index, article pages, rss.xml
-│   ├── globals.css         design tokens, type styles, grain overlay
+│   ├── globals.css         design tokens, type styles, cards, contribution colours
 │   ├── robots.ts
 │   └── sitemap.ts
 ├── components/             one file per section, plus shared pieces
-│   ├── Problem.tsx         hero: statement, profile links, portrait
+│   ├── Hero.tsx            statement, follow button, live GitHub stat strip, portrait
+│   ├── GitHub.tsx          profile card, contribution graph, latest merged PRs
+│   ├── OpenSource.tsx      Chisle, farmout and repo cards with live stars
+│   ├── Upstream.tsx        merged PRs per project, counted live
 │   ├── ParticlePortrait.tsx
-│   ├── OpenSource.tsx      fetches Chisle's live star count
 │   └── …
-├── lib/                    live stats, structured data, the article loader
+├── lib/                    GitHub and contest stats, structured data, the article loader
 └── data.ts                 every word of copy, every link and stat
 public/                     portrait, favicons, llms.txt
 ```
