@@ -8,37 +8,36 @@ const Observations = async () => {
   const [lc, cf] = await Promise.all([getLeetCode(), getCodeforces()]);
 
   return (
-    <section id="observations" className="px-5 sm:px-10 lg:px-16 max-w-[1400px] mx-auto mt-28 sm:mt-40">
+    <section id="observations" className="wrap pt-24 sm:pt-32">
       <SectionHead
-        numeral="01"
-        kicker="§1 · Observations"
-        title="First, the evidence."
-        note="The section recruiters scroll to first. Hi. Screenshots are allowed."
+        numeral="04"
+        kicker="Ratings"
+        title="Off GitHub, the evidence."
+        lead="Before the repositories there were contests. The judges demanded proof. He brought receipts."
+        note="Screenshots are allowed. Encouraged, even."
       />
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-l rule">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {observations(lc, cf).map((o, i) => (
-          <Reveal key={o.id} delay={i * 0.08}>
+          <Reveal key={o.id} delay={i * 0.06}>
             <a
               href={o.href}
               target={o.href.startsWith("#") ? undefined : "_blank"}
               rel="noreferrer"
-              className="group flex flex-col gap-5 border-r border-b rule p-6 sm:p-8 h-full min-h-56 justify-between transition-colors duration-300 hover:bg-ink-2"
+              className="card group flex flex-col gap-5 p-6 h-full justify-between hover:border-faint transition-colors"
             >
-              <div className="flex items-baseline justify-between">
+              <span className="flex items-baseline justify-between">
                 <span className="mono-label">obs. {o.id}</span>
-                <span className="mono-label opacity-0 group-hover:opacity-100 transition-opacity !text-ember">
-                  ↗
-                </span>
-              </div>
-              <span className="text-[clamp(2.6rem,5vw,4rem)] leading-none text-bone group-hover:text-ember transition-colors duration-300">
-                <Counter value={o.figure} suffix={o.suffix} />
+                <span className="text-ember opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
               </span>
-              <div>
-                <p className="prose-serif text-lg text-bone">{o.label}</p>
-                <p className="font-mono text-xs text-dim mt-1">{o.fact}</p>
-                <p className="quip text-lg mt-3">{o.quip}</p>
-              </div>
+              <span className="display text-[clamp(2.4rem,4.5vw,3.4rem)] text-ember">
+                <Counter value={o.figure} suffix={o.suffix} className="tabular-nums" />
+              </span>
+              <span>
+                <span className="block font-semibold text-bone">{o.label}</span>
+                <span className="block text-xs text-dim mt-1">{o.fact}</span>
+                <span className="block quip text-lg mt-3">{o.quip}</span>
+              </span>
             </a>
           </Reveal>
         ))}

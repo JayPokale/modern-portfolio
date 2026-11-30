@@ -1,59 +1,67 @@
-"use client";
-
-import { motion } from "motion/react";
 import ThemeControl from "./ThemeControl";
+import { Icon } from "./icons";
 import { links } from "../data";
+import { getProfile } from "../lib/github";
 
 const items = [
-  ["observations", "§1", "evidence"],
-  ["open-source", "§2", "open source"],
-  ["projects", "§3", "projects"],
-  ["lab", "§4", "lab"],
-  ["origin", "§5", "origin"],
-  ["verdict", "AC", "verdict"],
+  ["github", "GitHub"],
+  ["open-source", "Open source"],
+  ["upstream", "Upstream"],
+  ["observations", "Ratings"],
+  ["lab", "Lab"],
 ] as const;
 
 // `writing` adds the link once at least one article is published
-const Nav = ({ writing = false }: { writing?: boolean }) => (
-  <motion.nav
-    initial={{ y: -24, opacity: 0 }}
-    animate={{ y: 0, opacity: 1 }}
-    transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-    className="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-ink/70 border-b rule"
-  >
-    <div className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 h-14 flex items-center justify-between">
-      <a href="/" className="display text-xl text-bone hover:text-ember transition-colors">
-        JP<span className="text-ember">.</span>
-      </a>
-      <div className="flex items-center gap-3.5 sm:gap-6 lg:gap-8">
-        {items.map(([id, short, name]) => (
-          <a
-            key={id}
-            href={`/#${id}`}
-            className="mono-label link-sweep hover:!text-bone transition-colors whitespace-nowrap"
-          >
-            <span className="lg:hidden">{short}</span>
-            <span className="hidden lg:inline">{name}</span>
-          </a>
-        ))}
-        {writing && (
-          <a href="/writing" className="mono-label link-sweep hover:!text-bone transition-colors">
-            <span className="lg:hidden" aria-label="writing">✎</span>
-            <span className="hidden lg:inline">writing</span>
-          </a>
-        )}
-        <a
-          href={links.github}
-          target="_blank"
-          rel="me noreferrer"
-          className="hidden xl:inline-flex mono-label border rule px-3 py-1.5 hover:!text-ink hover:bg-ember hover:border-ember transition-colors"
-        >
-          follow&nbsp;↗
+const Nav = async ({ writing = false }: { writing?: boolean }) => {
+  const { followers } = await getProfile();
+
+  return (
+    <nav className="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-ink/75 border-b rule">
+      <div className="wrap h-14 flex items-center justify-between gap-4">
+        <a href="/" className="flex items-center gap-2.5 text-bone font-semibold">
+          <span className="grid place-items-center w-7 h-7 rounded-lg bg-ember text-[#0b0c10] text-[0.7rem] font-bold font-mono">
+            JP
+          </span>
+          <span className="hidden sm:inline">Jay Pokale</span>
         </a>
-        <ThemeControl />
+
+        <div className="hidden lg:flex items-center gap-7 text-sm text-dim">
+          {items.map(([id, name]) => (
+            <a key={id} href={`/#${id}`} className="hover:text-bone transition-colors">
+              {name}
+            </a>
+          ))}
+          {writing && (
+            <a href="/writing" className="hover:text-bone transition-colors">
+              Writing
+            </a>
+          )}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={links.github}
+            target="_blank"
+            rel="me noreferrer"
+            aria-label={`GitHub profile, ${followers} followers`}
+            className="flex items-center gap-1.5 h-8 px-2.5 rounded-lg border rule text-xs text-dim hover:text-bone hover:border-faint transition-colors"
+          >
+            <Icon name="github" className="w-4 h-4" />
+            <span className="font-mono tabular-nums">{followers.toLocaleString("en-US")}</span>
+          </a>
+          <ThemeControl />
+          <a
+            href={links.github}
+            target="_blank"
+            rel="me noreferrer"
+            className="btn btn-primary !py-1.5 !px-3 !text-sm"
+          >
+            Follow
+          </a>
+        </div>
       </div>
-    </div>
-  </motion.nav>
-);
+    </nav>
+  );
+};
 
 export default Nav;

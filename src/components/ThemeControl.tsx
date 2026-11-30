@@ -61,17 +61,16 @@ const ThemeControl = () => {
         onClick={() => setOpen((v) => !v)}
         aria-label="Theme settings"
         aria-expanded={open}
-        className="flex items-center gap-2 mono-label hover:!text-bone transition-colors cursor-pointer"
+        className="grid place-items-center w-8 h-8 rounded-lg border rule hover:border-faint transition-colors cursor-pointer"
       >
         <span
-          className="inline-block w-3 h-3 rounded-full border border-rule"
+          className="inline-block w-3 h-3 rounded-full"
           style={{ background: "var(--accent)" }}
         />
-        <span className="hidden sm:inline">edition</span>
       </button>
 
       {open && (
-        <div className="absolute right-0 top-10 w-60 bg-ink-2 border rule border-solid p-5 flex flex-col gap-5 shadow-2xl z-50">
+        <div className="absolute right-0 top-11 w-60 card p-5 flex flex-col gap-5 shadow-2xl z-50">
           <div>
             <p className="mono-label mb-3">paper</p>
             <div className="grid grid-cols-2 border rule border-solid">

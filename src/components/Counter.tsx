@@ -14,10 +14,12 @@ const Counter = ({
   value,
   prefix = "",
   suffix = "",
+  className = "font-mono tabular-nums",
 }: {
   value: number;
   prefix?: string;
   suffix?: string;
+  className?: string;
 }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
@@ -40,7 +42,7 @@ const Counter = ({
   }, [inView, value, prefix, suffix]);
 
   return (
-    <span ref={ref} className="font-mono tabular-nums">
+    <span ref={ref} className={className}>
       {format(value, prefix, suffix)}
     </span>
   );

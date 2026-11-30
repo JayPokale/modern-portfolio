@@ -8,34 +8,35 @@ const LatestWriting = () => {
   if (!posts.length) return null;
 
   return (
-    <section id="writing" className="px-5 sm:px-10 lg:px-16 max-w-[1400px] mx-auto mt-32 sm:mt-48">
+    <section id="writing" className="wrap pt-24 sm:pt-32">
       <SectionHead
-        numeral="06"
-        kicker="§6 · Appendix"
+        numeral="08"
+        kicker="Appendix"
         title="In writing, too."
+        lead="Long-form notes on the projects above: what they do, what they cost and where they lose."
         note="For when a commit message won't cover it."
       />
-      <Reveal>
-        <ul className="border-t rule">
-          {posts.map((p) => (
-            <li key={p.slug} className="border-b rule">
-              <a href={`/writing/${p.slug}`} className="group grid gap-2 lg:grid-cols-12 py-7">
-                <span className="mono-label lg:col-span-2 lg:pt-2">{formatDate(p.date)}</span>
-                <span className="lg:col-span-10 flex flex-col gap-1.5">
-                  <span className="prose-serif text-2xl text-bone group-hover:text-ember transition-colors">
-                    {p.title}
-                  </span>
-                  <span className="font-mono text-xs text-dim">{p.description}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a
-          href="/writing"
-          className="inline-block mt-6 mono-label link-sweep !text-bone hover:!text-ember transition-colors"
-        >
-          all writing →
+      <div className="grid gap-5 lg:grid-cols-3">
+        {posts.map((p, i) => (
+          <Reveal key={p.slug} delay={i * 0.06}>
+            <a
+              href={`/writing/${p.slug}`}
+              className="card group h-full p-6 flex flex-col gap-3 hover:border-faint transition-colors"
+            >
+              <span className="mono-label">
+                {formatDate(p.date)} · {p.readingMinutes} min
+              </span>
+              <span className="font-semibold text-lg leading-snug text-bone group-hover:text-ember transition-colors">
+                {p.title}
+              </span>
+              <span className="text-sm text-dim leading-relaxed">{p.description}</span>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className="mt-6">
+        <a href="/writing" className="text-sm text-dim hover:text-bone transition-colors">
+          All writing →
         </a>
       </Reveal>
     </section>

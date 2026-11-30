@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Nav from "../components/Nav";
-import Problem from "../components/Problem";
-import Observations from "../components/Observations";
+import Hero from "../components/Hero";
+import GitHub from "../components/GitHub";
 import OpenSource from "../components/OpenSource";
+import Upstream from "../components/Upstream";
+import Observations from "../components/Observations";
 import Projects from "../components/Projects";
 import Research from "../components/Research";
 import Classroom from "../components/Classroom";
-import Verdict from "../components/Verdict";
-import ChapterHook from "../components/ChapterHook";
 import LatestWriting from "../components/LatestWriting";
+import Verdict from "../components/Verdict";
 import { getPosts } from "../lib/writing";
 import { homeJsonLd } from "../lib/schema";
 
@@ -43,33 +44,17 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
       <Nav writing={getPosts().length > 0} />
-      <Problem />
-      <Observations />
-      <ChapterHook
-        target="#open-source"
-        line="Ratings prove he solves other people's problems. So he started shipping his own — in public, where strangers can file issues."
-      />
-      <OpenSource />
-      <ChapterHook
-        target="#projects"
-        line="Not everything gets a README and a star count. Some things just quietly run in production and never call home."
-      />
-      <Projects />
-      <ChapterHook
-        target="#lab"
-        line="Then one of his systems retrieved a poisoned answer. He took it personally. IIT Hyderabad is now funding the grudge — times three."
-      />
-      <Research />
-      <ChapterHook
-        target="#origin"
-        line="Every villain has an origin story. His has a math page and twenty thousand accomplices."
-      />
-      <Classroom />
-      <LatestWriting />
-      <ChapterHook
-        target="#verdict"
-        line="Which brings us to the verdict. Spoiler: it's green."
-      />
+      <Hero />
+      <main>
+        <GitHub />
+        <OpenSource />
+        <Upstream />
+        <Observations />
+        <Projects />
+        <Research />
+        <Classroom />
+        <LatestWriting />
+      </main>
       <Verdict />
     </div>
   );

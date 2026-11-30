@@ -1,20 +1,19 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Mono } from "next/font/google";
+import { Mona_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "../data";
 
-// self-hosted at build time: no requests to Google from visitors' browsers
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz", "SOFT", "WONK"],
-  variable: "--font-fraunces",
-});
-
-const plexMono = IBM_Plex_Mono({
+// Self-hosted at build time: no requests to Google from visitors' browsers.
+// GitHub's own Mona Sans, opened up on its width axis for headlines (its sibling
+// Hubot Sans only has a slashed zero, and this page is mostly numbers); Geist Mono
+// for anything a terminal would print; Instrument Serif italic for the punchlines.
+const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-gmono" });
+const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-plex-mono",
+  style: ["normal", "italic"],
+  variable: "--font-iserif",
 });
 
 export const metadata: Metadata = {
@@ -66,14 +65,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${plexMono.variable}`}
+      className={`${mona.variable} ${geistMono.variable} ${serif.variable}`}
       suppressHydrationWarning
     >
       <head>
         <link rel="icon" href="/favicon.png" />
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
-      <body className="grain relative">{children}</body>
+      <body className="relative">{children}</body>
     </html>
   );
 }
