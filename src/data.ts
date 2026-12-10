@@ -241,6 +241,13 @@ export const upstreamStars = 2_247_662;
 
 export const projects: Item[] = [
   {
+    title: "n8n workflow checker",
+    tag: "free tool",
+    fact: "finds broken node references, leaked keys and silent failures in n8n workflows, in your browser",
+    quip: "Rename one node, break three others. Now something tells you which three.",
+    href: "/n8n-workflow-checker",
+  },
+  {
     title: "GST Legal RAG",
     tag: "in production",
     fact: "retrieval over Indian GST law",
