@@ -107,6 +107,7 @@ src/
 ├── app/
 │   ├── layout.tsx          shared metadata, fonts, theme bootstrap
 │   ├── page.tsx            homepage: section order, profile JSON-LD
+│   ├── automation/         "Hire me" page: AI automation services, demos, prices
 │   ├── writing/            article index, article pages, rss.xml
 │   ├── globals.css         design tokens, type styles, cards, contribution colours
 │   ├── robots.ts

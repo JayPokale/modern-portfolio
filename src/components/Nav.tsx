@@ -36,6 +36,9 @@ const Nav = async ({ writing = false }: { writing?: boolean }) => {
               Writing
             </a>
           )}
+          <a href="/automation" className="text-ember hover:text-bone transition-colors">
+            Hire me
+          </a>
         </div>
 
         <div className="flex items-center gap-2">

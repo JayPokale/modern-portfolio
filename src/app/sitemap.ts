@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [`${SITE_URL}/Jay.png`],
     },
+    { url: `${SITE_URL}/automation`, changeFrequency: "monthly", priority: 0.9 },
     ...(posts.length
       ? [{ url: `${SITE_URL}/writing`, lastModified: lastEdit(posts[0]), priority: 0.8 }]
       : []),

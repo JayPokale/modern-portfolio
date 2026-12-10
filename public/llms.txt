@@ -53,10 +53,23 @@
   · https://x.com/JayPokale35 · https://www.npmjs.com/~jaypokale
   · https://dev.to/jaypokale
 
+## Hire
+
+Jay builds fixed-price AI automations for small businesses: lead qualification,
+support chatbots that answer only from the business's own help pages, document
+extraction (PDF invoices to checked rows) and data feeds. Built in n8n, Make,
+Zapier or Python, tested on the client's own examples, handed over in the
+client's accounts. Starting prices: workflow automation from $150, support
+chatbot from $180, extraction from $100, run & monitor from $50/month.
+Details and public demos with test results: https://jaypokale.me/automation
+
 ## Writing
 
 All at https://jaypokale.me/writing (RSS: https://jaypokale.me/writing/rss.xml)
 
+- "An n8n support chatbot that says \"I don't know\" (and how to test it)" — a
+  RAG support assistant in n8n that answers only from help articles, hands off
+  to a person, and passes a 21-question test.
 - "I publish the benchmarks my AI coding tool loses" — Chisle's benchmark
   results, including the runs where it lost.
 - "1,142 LeetCode problems in JavaScript, and the standard library it never
