@@ -35,7 +35,8 @@ const SECRET_PATTERNS: [string, RegExp][] = [
   ["Discord webhook URL", /https:\/\/(?:discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+/g],
 ];
 const SECRET_FIELD = /(authorization|api[-_]?key|token|secret|password)/i;
-const NODE_REF = /\$(?:\(\s*|items\(\s*|node\[\s*)(['"])(.+?)\1/g;
+// $('Name'), $items("Name"), $node["Name"]; names may contain escaped quotes: $('Customer\\'s orders')
+const NODE_REF = /\$(?:\(\s*|items\(\s*|node\[\s*)(['"])((?:\\.|(?!\1)[^\\])*)\1/g;
 const OLD_REF = /\$node\[\s*['"]/;
 const RISKY_CODE: Record<string, string> = {
   "require(": "loads Node modules",
@@ -173,8 +174,10 @@ export function lint(wf: Workflow): Finding[] {
 
     let oldSyntax = false;
     for (const [, s] of all) {
-      for (const m of s.matchAll(NODE_REF))
-        if (!names.has(m[2])) add("missing-node-ref", "error", name, `Expression refers to node "${m[2]}", which doesn't exist (renamed?).`);
+      for (const m of s.matchAll(NODE_REF)) {
+        const ref = m[2].replace(/\\(.)/g, "$1");
+        if (!names.has(ref)) add("missing-node-ref", "error", name, `Expression refers to node "${ref}", which doesn't exist (renamed?).`);
+      }
       oldSyntax = oldSyntax || OLD_REF.test(s);
     }
     if (oldSyntax) add("old-node-syntax", "info", name, "Uses the old $node[…] syntax; the current one is $(…) with the node's name.");
