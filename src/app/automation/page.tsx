@@ -73,6 +73,12 @@ const prices = [
   ["Run & monitor", "from $50/month", "Daily health check, fixes within 48 hours, small monthly changes and a short report."],
 ] as const;
 
+const monitors = [
+  ["Instant alert", "When any run fails: which workflow, which step, the error, and a link to the run, in Slack or Teams within seconds."],
+  ["Daily summary", "Every morning, each workflow's runs from the last 24 hours. It notices silence too: a workflow that stopped running shows up even though nothing failed."],
+  ["Weekly check", "Every workflow read for what will break or leak: references to renamed steps, keys typed into nodes, webhooks anyone can call. The same checks as the free n8n workflow checker."],
+] as const;
+
 const notes = [
   "Your keys stay in your accounts. You pay the AI and tool usage directly, usually cents per run.",
   "Every build ships with its test results, so you can see what it gets right before relying on it.",
@@ -211,6 +217,30 @@ export default function Automation() {
               ))}
             </ul>
           </Reveal>
+        </section>
+
+        {/* run & monitor */}
+        <section className="pt-24 sm:pt-32">
+          <Reveal className="mb-10 sm:mb-12">
+            <p className="mono-label mb-4">
+              <span className="text-ember">04</span> · after hand-over
+            </p>
+            <h2 className="display text-[clamp(2.1rem,5vw,3.6rem)] text-bone">Kept running.</h2>
+            <p className="prose-serif text-dim mt-4 max-w-[60ch]">
+              Automations break quietly: an app changes its API, a schedule stops, a key expires. Run &amp; monitor
+              (from $50/month) adds three checks to your n8n, and I fix what they find within 48 hours.
+            </p>
+          </Reveal>
+          <div className="grid gap-5 md:grid-cols-3">
+            {monitors.map(([title, text], i) => (
+              <Reveal key={title} delay={i * 0.05}>
+                <article className="card h-full flex flex-col gap-3 p-6">
+                  <h3 className="text-bone font-semibold text-lg">{title}</h3>
+                  <p className="text-sm text-dim leading-relaxed">{text}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </section>
 
         {/* contact */}
