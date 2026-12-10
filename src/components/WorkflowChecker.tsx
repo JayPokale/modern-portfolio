@@ -77,6 +77,15 @@ const WorkflowChecker = ({ fixHref }: { fixHref: string }) => {
     }
   };
   const readFile = (f?: File) => f && f.text().then(run);
+  // Editing after a check clears the results, so the cleaned copy always matches what was checked
+  const edit = (t: string) => {
+    setText(t);
+    if (results || error) {
+      setResults(null);
+      setParsed(null);
+      setError(null);
+    }
+  };
 
   // The cleaned copy is made here in the browser, like the check itself
   const cleanedJson = () => {
@@ -85,17 +94,20 @@ const WorkflowChecker = ({ fixHref }: { fixHref: string }) => {
     return JSON.stringify(Array.isArray(parsed) ? cleaned : cleaned[0], null, 2);
   };
   const copyCleaned = () =>
-    navigator.clipboard?.writeText(cleanedJson()).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    });
+    (navigator.clipboard?.writeText(cleanedJson()) ?? Promise.reject()).then(
+      () => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1600);
+      },
+      () => setError("Your browser blocked copying here. Use \"Download cleaned copy\" instead."),
+    );
   const downloadCleaned = () => {
     const name = (results?.[0]?.name || "workflow").replace(/[^A-Za-z0-9_-]+/g, "-").toLowerCase();
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([cleanedJson()], { type: "application/json" }));
     a.download = `${name}-cleaned.json`;
     a.click();
-    URL.revokeObjectURL(a.href);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000); // revoking at once can cancel the download in some browsers
   };
 
   return (
@@ -104,11 +116,13 @@ const WorkflowChecker = ({ fixHref }: { fixHref: string }) => {
         <span className="mono-label">Workflow JSON</span>
         <textarea
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => edit(e.target.value)}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
             e.preventDefault();
-            readFile(e.dataTransfer.files[0]);
+            const file = e.dataTransfer.files[0];
+            if (file) readFile(file);
+            else run(e.dataTransfer.getData("text"));
           }}
           spellCheck={false}
           placeholder="Paste here, or drop the .json file you downloaded from n8n"
@@ -121,7 +135,10 @@ const WorkflowChecker = ({ fixHref }: { fixHref: string }) => {
         </button>
         <label className="btn btn-ghost cursor-pointer">
           Open a .json file
-          <input type="file" accept=".json,application/json" className="sr-only" onChange={(e) => readFile(e.target.files?.[0])} />
+          <input type="file" accept=".json,application/json" className="sr-only" onChange={(e) => {
+              readFile(e.target.files?.[0]);
+              e.target.value = ""; // so choosing the same file again still triggers a check
+            }} />
         </label>
         <button type="button" onClick={() => run(JSON.stringify(EXAMPLE, null, 2))} className="link-sweep text-sm text-dim hover:text-bone">
           Try a broken example
