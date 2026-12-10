@@ -177,7 +177,7 @@ export function lint(wf: Workflow): Finding[] {
         if (!names.has(m[2])) add("missing-node-ref", "error", name, `Expression refers to node "${m[2]}", which doesn't exist (renamed?).`);
       oldSyntax = oldSyntax || OLD_REF.test(s);
     }
-    if (oldSyntax) add("old-node-syntax", "info", name, "Uses $node[\"…\"]; the current syntax is $('Node name').");
+    if (oldSyntax) add("old-node-syntax", "info", name, "Uses the old $node[…] syntax; the current one is $(…) with the node's name.");
 
     for (const [, s] of all) {
       if (s.startsWith("=")) {
