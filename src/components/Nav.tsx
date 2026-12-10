@@ -42,6 +42,9 @@ const Nav = async ({ writing = false }: { writing?: boolean }) => {
         </div>
 
         <div className="flex items-center gap-2">
+          <a href="/automation" className="lg:hidden text-sm text-ember hover:text-bone transition-colors px-1">
+            Hire me
+          </a>
           <a
             href={links.github}
             target="_blank"
