@@ -69,6 +69,43 @@ function strings(obj: unknown, out: [string | null, string][] = []): [string | n
   return out;
 }
 
+const PAIRS: Record<string, string> = { "(": ")", "[": "]", "{": "}" };
+
+/** What's wrong with an n8n expression ("=..." with {{ }}), or null. Conservative: an expression
+ * containing "/" outside quotes (regex or division) is not judged. */
+function expressionProblem(value: string): string | null {
+  let i = 1, inExpr = false, quote: string | null = null, stack: string[] = [];
+  const n = value.length;
+  while (i < n) {
+    const c = value[i];
+    if (!inExpr) {
+      if (value.startsWith("{{", i)) {
+        inExpr = true; quote = null; stack = [];
+        i += 2;
+      } else i += 1;
+      continue;
+    }
+    if (quote) {
+      if (c === "\\") { i += 2; continue; }
+      if (c === quote) quote = null;
+      i += 1;
+      continue;
+    }
+    if (c === "'" || c === '"' || c === "`") quote = c;
+    else if (c === "/") return null;
+    else if (!stack.length && value.startsWith("}}", i)) { inExpr = false; i += 2; continue; }
+    else if (c in PAIRS) stack.push(c);
+    else if (c === ")" || c === "]" || c === "}") {
+      if (!stack.length) return `an unexpected "${c}"`;
+      if (PAIRS[stack[stack.length - 1]] !== c) return `an unclosed "${stack[stack.length - 1]}"`;
+      stack.pop();
+    }
+    i += 1;
+  }
+  if (inExpr) return quote ? "an unclosed quote" : stack.length ? `an unclosed "${stack[stack.length - 1]}"` : "no closing }}";
+  return null;
+}
+
 const isLiteralSecret = (v: unknown, minLen = 16): v is string =>
   typeof v === "string" && v.length >= minLen && !v.startsWith("=") && !v.includes("{{") &&
   !["none", "genericcredentialtype", "predefinedcredentialtype"].includes(v.toLowerCase());
@@ -141,6 +178,17 @@ export function lint(wf: Workflow): Finding[] {
       oldSyntax = oldSyntax || OLD_REF.test(s);
     }
     if (oldSyntax) add("old-node-syntax", "info", name, "Uses $node[\"…\"]; the current syntax is $('Node name').");
+
+    for (const [, s] of all) {
+      if (s.startsWith("=")) {
+        const problem = expressionProblem(s);
+        if (problem) {
+          const cps = [...s];
+          const snippet = cps.slice(1, 41).join("") + (cps.length > 41 ? "…" : "");
+          add("broken-expression", "error", name, `Expression with ${problem}: ${snippet}`);
+        }
+      }
+    }
 
     const seen = new Set<string>();
     for (const [, s] of all) {

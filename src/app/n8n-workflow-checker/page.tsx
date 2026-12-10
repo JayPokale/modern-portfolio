@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const fixHref = `${links.email}?subject=${encodeURIComponent("n8n workflow fix")}`;
 
 const checks = [
-  ["Broken node references", "An expression like $('Get customer') still points at a node you renamed or deleted, the most common break after an edit."],
+  ["Broken references and expressions", "An expression like $('Get customer') still points at a node you renamed or deleted, the most common break after an edit. Also a {{ with no closing }}, or an unclosed bracket or quote inside one."],
   ["Keys typed into nodes", "API keys, bearer tokens and Slack or Discord webhook URLs pasted into a node instead of a credential. They travel with every export and screenshot."],
   ["Webhooks anyone can call", "A Webhook node with no authentication accepts requests from anyone who finds the URL."],
   ["Steps that never run", "Nodes nothing leads into, triggers wired to nothing, and connections to nodes that no longer exist."],
