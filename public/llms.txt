@@ -60,8 +60,14 @@ support chatbots that answer only from the business's own help pages, document
 extraction (PDF invoices to checked rows) and data feeds. Built in n8n, Make,
 Zapier or Python, tested on the client's own examples, handed over in the
 client's accounts. Starting prices: workflow automation from $150, support
-chatbot from $180, extraction from $100, run & monitor from $50/month.
+chatbot from $180, extraction from $100, n8n fix + failure alerts from $50,
+run & monitor from $50/month.
 Details and public demos with test results: https://jaypokale.me/automation
+
+Free tool: an n8n workflow checker that runs in the browser (nothing uploaded).
+It finds broken node references, API keys typed into nodes, unauthenticated
+webhooks, steps that never run and missing error workflows:
+https://jaypokale.me/n8n-workflow-checker
 
 ## Writing
 

@@ -69,6 +69,7 @@ const prices = [
   ["Workflow automation", "from $150", "One trigger, a few steps, an AI step and an alert, e.g. lead qualifying or inbox triage."],
   ["AI support chatbot", "from $180", "Trained on your help pages; hands off to a person; every chat logged."],
   ["Document or data extraction", "from $100", "PDFs, emails, forms or web pages into clean rows in a sheet, Airtable or your CRM."],
+  ["n8n fix + failure alerts", "from $50", "A broken workflow found, fixed and re-tested, plus an instant alert whenever any workflow fails."],
   ["Run & monitor", "from $50/month", "Daily health check, fixes within 48 hours, small monthly changes and a short report."],
 ] as const;
 
@@ -180,6 +181,13 @@ export default function Automation() {
             <h2 className="display text-[clamp(2.1rem,5vw,3.6rem)] text-bone">Starting points.</h2>
             <p className="prose-serif text-dim mt-4 max-w-[60ch]">
               The exact price is in the scope, before any work starts. Bigger jobs are split into milestones.
+            </p>
+            <p className="prose-serif text-dim mt-3 max-w-[60ch]">
+              Workflow already built but failing? Try the free{" "}
+              <a href="/n8n-workflow-checker" className="link-sweep text-ember hover:text-bone">
+                n8n workflow checker
+              </a>{" "}
+              first.
             </p>
           </Reveal>
           <Reveal>

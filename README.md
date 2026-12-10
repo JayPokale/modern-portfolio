@@ -108,6 +108,7 @@ src/
 │   ├── layout.tsx          shared metadata, fonts, theme bootstrap
 │   ├── page.tsx            homepage: section order, profile JSON-LD
 │   ├── automation/         "Hire me" page: AI automation services, demos, prices
+│   ├── n8n-workflow-checker/  free in-browser n8n workflow checker (src/lib/n8n-lint.ts)
 │   ├── writing/            article index, article pages, rss.xml
 │   ├── globals.css         design tokens, type styles, cards, contribution colours
 │   ├── robots.ts
