@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { lint, type Finding, type Workflow } from "../lib/n8n-lint";
+import { lint, sanitize, type Finding, type Workflow } from "../lib/n8n-lint";
 
 type Result = { name: string; nodes: number; findings: Finding[]; skippedSettings: boolean };
 
@@ -44,8 +44,7 @@ const tone: Record<Finding["severity"], string> = {
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-function check(text: string): Result[] {
-  const data: unknown = JSON.parse(text);
+function check(data: unknown): Result[] {
   const list = (Array.isArray(data) ? data : [data]) as Workflow[];
   if (!list.length || !list.every((w) => w && Array.isArray(w.nodes)))
     throw new Error("That JSON isn't an n8n workflow: there's no \"nodes\" list.");
@@ -60,18 +59,44 @@ const WorkflowChecker = ({ fixHref }: { fixHref: string }) => {
   const [text, setText] = useState("");
   const [results, setResults] = useState<Result[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [parsed, setParsed] = useState<unknown>(null);
+  const [copied, setCopied] = useState(false);
 
   const run = (t: string) => {
     setText(t);
     try {
-      setResults(check(t));
+      const data: unknown = JSON.parse(t);
+      setResults(check(data));
+      setParsed(data);
+      setCopied(false);
       setError(null);
     } catch (e) {
       setResults(null);
+      setParsed(null);
       setError(e instanceof SyntaxError ? "That isn't valid JSON. Paste the whole workflow file, or the copied nodes." : (e as Error).message);
     }
   };
   const readFile = (f?: File) => f && f.text().then(run);
+
+  // The cleaned copy is made here in the browser, like the check itself
+  const cleanedJson = () => {
+    const list = (Array.isArray(parsed) ? parsed : [parsed]) as Workflow[];
+    const cleaned = list.map((w) => sanitize(w));
+    return JSON.stringify(Array.isArray(parsed) ? cleaned : cleaned[0], null, 2);
+  };
+  const copyCleaned = () =>
+    navigator.clipboard?.writeText(cleanedJson()).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    });
+  const downloadCleaned = () => {
+    const name = (results?.[0]?.name || "workflow").replace(/[^A-Za-z0-9_-]+/g, "-").toLowerCase();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([cleanedJson()], { type: "application/json" }));
+    a.download = `${name}-cleaned.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -148,6 +173,24 @@ const WorkflowChecker = ({ fixHref }: { fixHref: string }) => {
           </section>
         );
       })}
+
+      {results && (
+        <div className="card p-5 flex flex-col gap-3">
+          <p className="text-sm text-bone font-semibold">Sharing this workflow in a forum or with a freelancer?</p>
+          <p className="text-sm text-dim leading-relaxed">
+            Get a copy with typed-in keys, webhook URLs, email addresses, webhook and credential IDs and pinned data removed.
+            Business and people&apos;s names can&apos;t be spotted automatically, so check those yourself.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" onClick={copyCleaned} className="btn btn-ghost !py-2 !text-sm">
+              {copied ? "Copied" : "Copy cleaned JSON"}
+            </button>
+            <button type="button" onClick={downloadCleaned} className="btn btn-ghost !py-2 !text-sm">
+              Download cleaned copy
+            </button>
+          </div>
+        </div>
+      )}
 
       {results && (
         <p className="text-sm text-dim">

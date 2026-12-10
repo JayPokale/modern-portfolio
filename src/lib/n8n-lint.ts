@@ -254,3 +254,37 @@ export function lint(wf: Workflow): Finding[] {
       SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] || cmp(a.node, b.node) || cmp(a.code, b.code) || i - j)
     .map(([f]) => f);
 }
+
+const EMAIL = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Copy for sharing (or for agents): secrets, emails, webhook ids, credential ids, pinned data and
+ * instance ids removed; optional extra text replacements (e.g. a company name). Mirrors sanitize() in n8n_lint.py. */
+export function sanitize(input: Workflow, replacements: [string, string][] = []): Workflow {
+  const wf = JSON.parse(JSON.stringify(input)) as Workflow & Obj;
+  for (const k of ["pinData", "meta", "id", "shared", "versionId", "tags", "owner"]) delete wf[k];
+  const secrets = new Set<string>();
+  for (const n of (wf.nodes || []) as (N8nNode & Obj)[]) {
+    const params = n.parameters || {};
+    for (const [, v] of literalSecretPairs(params)) secrets.add(v);
+    for (const [key, v] of strings(params)) if (key && SECRET_FIELD.test(key) && isLiteralSecret(v)) secrets.add(v);
+    if ("webhookId" in n) n.webhookId = "redacted-" + (n.name || "hook").replace(/[^A-Za-z0-9_]/g, "").toLowerCase().slice(0, 20);
+    for (const cred of Object.values((n.credentials as Obj) || {})) if (isObj(cred)) cred.id = "";
+  }
+  // longest first, so a secret inside another goes too; ties in code-point order, like Python's sorted()
+  const ordered = [...secrets].sort((a, b) => [...b].length - [...a].length || cmp(a, b));
+  const clean = (s: string) => {
+    for (const v of ordered) s = s.split(v).join("REDACTED");
+    for (const [, pat] of SECRET_PATTERNS) s = s.replace(pat, "REDACTED");
+    s = s.replace(EMAIL, "user@example.com");
+    for (const [from, to] of replacements) if (from) s = s.replace(new RegExp(escapeRegExp(from), "gi"), () => to);
+    return s;
+  };
+  const walk = (o: unknown): unknown =>
+    isObj(o) ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, walk(v)]))
+    : Array.isArray(o) ? o.map(walk)
+    : typeof o === "string" ? clean(o) : o;
+  const out = walk(wf) as Workflow & Obj;
+  out.connections = Object.fromEntries(Object.entries(out.connections || {}).map(([k, v]) => [clean(k), v])) as Workflow["connections"];
+  return out;
+}

@@ -6,7 +6,7 @@ import { getPosts } from "../../lib/writing";
 import { links } from "../../data";
 
 const description =
-  "Free n8n workflow checker: paste or drop an exported workflow and find broken node references, API keys typed into nodes, unauthenticated webhooks, steps that never run and silent failures. Runs in your browser; nothing is uploaded.";
+  "Free n8n workflow checker: paste or drop an exported workflow and find broken node references, API keys typed into nodes, unauthenticated webhooks, steps that never run and silent failures, and make a copy that's safe to share. Runs in your browser; nothing is uploaded.";
 
 export const metadata: Metadata = {
   title: "n8n workflow checker",
@@ -55,8 +55,8 @@ export default function N8nWorkflowChecker() {
             <p className="mono-label !text-ember">Problem J. · free tool</p>
             <h1 className="display text-[clamp(2.4rem,6vw,4.6rem)] text-bone">n8n workflow checker.</h1>
             <p className="prose-serif text-lg text-dim max-w-[48ch]">
-              Paste an exported n8n workflow and get a list of what will break, leak or fail silently. It reads the JSON
-              only: nothing runs, and nothing leaves your browser.
+              Paste an exported n8n workflow and get a list of what will break, leak or fail silently, plus a cleaned
+              copy that&apos;s safe to share. It reads the JSON only: nothing runs, and nothing leaves your browser.
             </p>
             <p className="quip text-xl">A linter for the workflow you built at 2 a.m.</p>
             <ol className="text-sm text-dim leading-relaxed flex flex-col gap-2 mt-2">
