@@ -35,7 +35,8 @@ const SECRET_PATTERNS: [string, RegExp][] = [
   ["Discord webhook URL", /https:\/\/(?:discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+/g],
 ];
 const SECRET_FIELD = /(authorization|api[-_]?key|token|secret|password)/i;
-// $('Name'), $items("Name"), $node["Name"]; names may contain escaped quotes: $('Customer\\'s orders')
+// node references: the dollar-paren, $items and $node forms, with the name in quotes; a name may contain
+// an escaped quote. (Examples are kept out of this comment: compiled into a Code node, they'd look like references.)
 const NODE_REF = /\$(?:\(\s*|items\(\s*|node\[\s*)(['"])((?:\\.|(?!\1)[^\\])*)\1/g;
 const OLD_REF = /\$node\[\s*['"]/;
 const RISKY_CODE: Record<string, string> = {
