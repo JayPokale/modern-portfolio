@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, flagship, links } from "../data";
+import { SITE_URL, STUDIO_URL, flagship, links } from "../data";
 import { getPosts } from "../lib/writing";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,8 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [`${SITE_URL}/Jay.png`],
     },
-    { url: `${SITE_URL}/automation`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/n8n-workflow-checker`, changeFrequency: "monthly", priority: 0.8 },
+    { url: STUDIO_URL, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${STUDIO_URL}/n8n-workflow-checker`, changeFrequency: "monthly", priority: 0.8 },
     ...(posts.length
       ? [{ url: `${SITE_URL}/writing`, lastModified: lastEdit(posts[0]), priority: 0.8 }]
       : []),

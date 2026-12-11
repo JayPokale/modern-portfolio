@@ -85,4 +85,4 @@ Neither shows up when you click "Test workflow" with everything working. Both wo
 
 ---
 
-I build these for small businesses: n8n, Make or Zapier, in your own accounts, tested before hand-over. [See what I build and how it works](/automation).
+I build these for small businesses: n8n, Make or Zapier, in your own accounts, tested before hand-over. [See what I build and how it works](https://studio.jaypokale.me).

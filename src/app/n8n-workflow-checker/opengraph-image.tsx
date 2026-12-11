@@ -6,6 +6,7 @@ export const contentType = "image/png";
 
 export default function Image() {
   return pageCard({
+    host: "studio.jaypokale.me",
     kicker: "Problem J. · Free tool",
     title: "n8n workflow checker.",
     detail: "Broken $('Node') references · typed-in keys · open webhooks · silent failures. Runs in your browser; nothing uploaded.",

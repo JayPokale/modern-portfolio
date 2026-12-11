@@ -1,5 +1,5 @@
 // TypeScript port of n8n_lint.py: the same checks and messages, with no I/O, so the
-// identical file runs in a browser (jaypokale.me/n8n-workflow-checker) and in Node
+// identical file runs in a browser (studio.jaypokale.me/n8n-workflow-checker) and in Node
 // (cli.ts). test_port.py requires identical findings from both versions.
 
 export type Severity = "error" | "warn" | "info";

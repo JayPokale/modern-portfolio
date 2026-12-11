@@ -4,7 +4,7 @@ import SiteFooter from "../../components/SiteFooter";
 import Reveal from "../../components/Reveal";
 import { Icon } from "../../components/icons";
 import { getPosts } from "../../lib/writing";
-import { links } from "../../data";
+import { STUDIO_URL, links } from "../../data";
 
 const description =
   "Fixed-price AI automations for small businesses: lead qualification, support chatbots, document extraction and data feeds, built in n8n, Make, Zapier or Python, tested on your own examples and handed over in your accounts.";
@@ -12,10 +12,12 @@ const description =
 export const metadata: Metadata = {
   title: "AI automation for small businesses",
   description,
-  alternates: { canonical: "/automation" },
+  // served as the home page of studio.jaypokale.me (next.config.ts)
+  metadataBase: new URL(STUDIO_URL),
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: "/automation",
+    url: "/",
     siteName: "Jay Pokale",
     title: "AI automation for small businesses · Jay Pokale",
     description,
@@ -89,7 +91,7 @@ const notes = [
 export default function Automation() {
   return (
     <>
-      <Nav writing={getPosts().length > 0} />
+      <Nav writing={getPosts().length > 0} studio />
       <main className="wrap pt-32 pb-8">
         {/* hero */}
         <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end">

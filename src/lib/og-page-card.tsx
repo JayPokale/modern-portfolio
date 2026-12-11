@@ -13,7 +13,7 @@ const ACCENT = "#ff4d00";
 const RULE = "rgba(232, 226, 212, 0.14)";
 
 /** A link-preview card for a standalone page: kicker, title, one line of detail, byline. */
-export async function pageCard({ kicker, title, detail, quip }: { kicker: string; title: string; detail: string; quip: string }) {
+export async function pageCard({ kicker, title, detail, quip, host = "jaypokale.me" }: { kicker: string; title: string; detail: string; quip: string; host?: string }) {
   const avatar = await readFile(path.join(process.cwd(), "src/assets/og-avatar.jpg"));
   return new ImageResponse(
     (
@@ -32,7 +32,7 @@ export async function pageCard({ kicker, title, detail, quip }: { kicker: string
           }}
         >
           <span style={{ color: ACCENT }}>{kicker}</span>
-          <span>jaypokale.me</span>
+          <span>{host}</span>
         </div>
 
         <div style={{ display: "flex", flex: 1, flexDirection: "column", justifyContent: "center" }}>

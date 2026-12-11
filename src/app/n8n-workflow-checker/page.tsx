@@ -3,7 +3,7 @@ import Nav from "../../components/Nav";
 import SiteFooter from "../../components/SiteFooter";
 import WorkflowChecker from "../../components/WorkflowChecker";
 import { getPosts } from "../../lib/writing";
-import { links } from "../../data";
+import { STUDIO_URL, links } from "../../data";
 
 const description =
   "Free n8n workflow checker: paste or drop an exported workflow and find broken node references, API keys typed into nodes, unauthenticated webhooks, steps that never run and silent failures, and make a copy that's safe to share. Runs in your browser; nothing is uploaded.";
@@ -11,6 +11,7 @@ const description =
 export const metadata: Metadata = {
   title: "n8n workflow checker",
   description,
+  metadataBase: new URL(STUDIO_URL),
   alternates: { canonical: "/n8n-workflow-checker" },
   openGraph: {
     type: "website",
@@ -37,7 +38,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: "n8n workflow checker",
-  url: "https://jaypokale.me/n8n-workflow-checker",
+  url: `${STUDIO_URL}/n8n-workflow-checker`,
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Any (runs in the browser)",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -48,7 +49,7 @@ export default function N8nWorkflowChecker() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Nav writing={getPosts().length > 0} />
+      <Nav writing={getPosts().length > 0} studio />
       <main className="wrap pt-32 pb-16">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5 flex flex-col gap-5">
@@ -114,7 +115,7 @@ export default function N8nWorkflowChecker() {
               <a href={fixHref} className="btn btn-primary justify-center !py-3.5">
                 Email me the error
               </a>
-              <a href="/automation" className="btn btn-ghost justify-center !py-3">
+              <a href="/" className="btn btn-ghost justify-center !py-3">
                 What else I build
               </a>
             </div>

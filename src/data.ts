@@ -1,6 +1,8 @@
 import type { CodeforcesStats, LeetCodeStats } from "./lib/stats";
 
 export const SITE_URL = "https://jaypokale.me";
+// the services side (automation page + free n8n checker): same Vercel project, routed by host in next.config.ts
+export const STUDIO_URL = "https://studio.jaypokale.me";
 
 export const links = {
   github: "https://github.com/JayPokale",
@@ -245,7 +247,7 @@ export const projects: Item[] = [
     tag: "free tool",
     fact: "finds broken node references, leaked keys and silent failures in n8n workflows, in your browser",
     quip: "Rename one node, break three others. Now something tells you which three.",
-    href: "/n8n-workflow-checker",
+    href: `${STUDIO_URL}/n8n-workflow-checker`,
   },
   {
     title: "GST Legal RAG",

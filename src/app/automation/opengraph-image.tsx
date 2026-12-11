@@ -6,6 +6,7 @@ export const contentType = "image/png";
 
 export default function Image() {
   return pageCard({
+    host: "studio.jaypokale.me",
     kicker: "Problem J. · For hire",
     title: "AI automation for small businesses.",
     detail: "Lead qualifying · support chatbots · invoice extraction · n8n fixes. Fixed price, tested on your examples, in your accounts.",

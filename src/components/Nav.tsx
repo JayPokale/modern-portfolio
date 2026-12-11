@@ -1,6 +1,6 @@
 import ThemeControl from "./ThemeControl";
 import { Icon } from "./icons";
-import { links } from "../data";
+import { SITE_URL, STUDIO_URL, links } from "../data";
 import { getProfile } from "../lib/github";
 
 const items = [
@@ -11,9 +11,17 @@ const items = [
   ["lab", "Lab"],
 ] as const;
 
-// `writing` adds the link once at least one article is published
-const Nav = async ({ writing = false }: { writing?: boolean }) => {
+// `writing` adds the link once at least one article is published.
+// `studio`: the services pages on studio.jaypokale.me, where links back to the personal site are absolute.
+const Nav = async ({ writing = false, studio = false }: { writing?: boolean; studio?: boolean }) => {
   const { followers } = await getProfile();
+  const me = studio ? SITE_URL : "";
+  const menu: [string, string][] = studio
+    ? [["/#demos", "Demos"], ["/n8n-workflow-checker", "Free n8n checker"], [SITE_URL, "About me"]]
+    : items.map(([id, name]) => [`/#${id}`, name]);
+  const cta = studio
+    ? { href: `${links.email}?subject=${encodeURIComponent("Automation idea")}`, label: "Email me" }
+    : { href: STUDIO_URL, label: "Hire me" };
 
   return (
     <nav className="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-ink/75 border-b rule">
@@ -22,28 +30,30 @@ const Nav = async ({ writing = false }: { writing?: boolean }) => {
           <span className="grid place-items-center w-7 h-7 rounded-lg bg-ember text-[#0b0c10] text-[0.7rem] font-bold font-mono">
             JP
           </span>
-          <span className="hidden sm:inline">Jay Pokale</span>
+          <span className="hidden sm:inline">
+            Jay Pokale{studio && <span className="text-dim font-normal"> · Studio</span>}
+          </span>
         </a>
 
         <div className="hidden lg:flex items-center gap-7 text-sm text-dim">
-          {items.map(([id, name]) => (
-            <a key={id} href={`/#${id}`} className="hover:text-bone transition-colors">
+          {menu.map(([href, name]) => (
+            <a key={href} href={href} className="hover:text-bone transition-colors">
               {name}
             </a>
           ))}
           {writing && (
-            <a href="/writing" className="hover:text-bone transition-colors">
+            <a href={`${me}/writing`} className="hover:text-bone transition-colors">
               Writing
             </a>
           )}
-          <a href="/automation" className="text-ember hover:text-bone transition-colors">
-            Hire me
+          <a href={cta.href} className="text-ember hover:text-bone transition-colors">
+            {cta.label}
           </a>
         </div>
 
         <div className="flex items-center gap-2">
-          <a href="/automation" className="lg:hidden text-sm text-ember hover:text-bone transition-colors px-1">
-            Hire me
+          <a href={cta.href} className="lg:hidden text-sm text-ember hover:text-bone transition-colors px-1">
+            {cta.label}
           </a>
           <a
             href={links.github}
