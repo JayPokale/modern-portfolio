@@ -45,6 +45,27 @@ const demos = [
     href: repo("n8n-ai-support-assistant"),
   },
   {
+    tag: "n8n · AI agent",
+    title: "Booking agent",
+    fact: "A website chat that checks which appointments are really free, confirms the details, books only on a clear yes, and hands complaints or health questions to your team.",
+    proof: "10 of 10 scripted chats in 3 runs, two customers racing for one slot included",
+    href: repo("n8n-ai-booking-agent"),
+  },
+  {
+    tag: "n8n · AI",
+    title: "Inbox triage",
+    fact: "Reads every email to a shared inbox, labels it by category, urgency and team, and writes a draft reply for a person to send. Urgent mail (safety, legal, chargebacks) reaches the right person in seconds.",
+    proof: "20 of 20 test emails handled correctly, in 3 runs, phishing and prompt injection included",
+    href: repo("n8n-ai-inbox-triage"),
+  },
+  {
+    tag: "n8n · AI",
+    title: "Invoice extraction in n8n",
+    fact: "The same invoice job inside n8n: PDF in, every field and line item out, the maths checked by code, and invoices that don't add up flagged to accounts.",
+    proof: "362–364 of 364 fields across 5 runs; both problem invoices flagged every time",
+    href: repo("n8n-ai-invoice-extractor"),
+  },
+  {
     tag: "Python · AI",
     title: "Invoice extractor",
     fact: "Turns PDF invoices into checked rows: supplier, dates, totals and line items, with sums verified and anything doubtful flagged for review.",
@@ -125,7 +146,7 @@ export default function Automation() {
             <p className="mono-label mb-4">
               <span className="text-ember">01</span> · what I build
             </p>
-            <h2 className="display text-[clamp(2.1rem,5vw,3.6rem)] text-bone">Four working examples.</h2>
+            <h2 className="display text-[clamp(2.1rem,5vw,3.6rem)] text-bone">Seven working examples.</h2>
             <p className="prose-serif text-dim mt-4 max-w-[60ch]">
               Each is a public repo with the workflow, the test data and the results, so you can check the
               numbers instead of trusting them.
